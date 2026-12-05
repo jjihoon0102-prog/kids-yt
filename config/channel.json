@@ -1,0 +1,91 @@
+{
+  "channel": {
+    "name": "Mossy Hollow Friends",
+    "handle": "@MossyHollowFriends",
+    "tagline": "Tiny forest adventures with big feelings!",
+    "bio": "Welcome to Mossy Hollow! 🌳 Nutmeg the squirrel, Clover the bunny, Bramble the bear, Ember the fox, Pip the hedgehog, Fern the fawn and Peep the chick go on a brand-new forest adventure every day. No words needed: just giggles, squeaks, surprises and lots of friendship. Made for curious kids ages 2-7 and the grown-ups who watch with them. New 30-second story every day! 🐿️🐰🐻🦊🦔🦌🐥",
+    "keywords": [
+      "kids cartoon",
+      "animal cartoon",
+      "forest friends",
+      "shorts for kids",
+      "preschool",
+      "toddler",
+      "cute animals",
+      "3d animation",
+      "no words cartoon",
+      "bedtime"
+    ],
+    "country": "US",
+    "language": "en",
+    "made_for_kids": true,
+    "youtube_category": "FILM_ANIMATION"
+  },
+  "metricool": {
+    "blog_id": "8591430",
+    "brand_timezone": "Asia/Seoul",
+    "youtube_channel_id": "UCDVy2bX-riGCHGNJKFXRcxQ"
+  },
+  "schedule": {
+    "audience_timezone": "America/New_York",
+    "weekday_slot": "15:00",
+    "weekend_slot": "08:00",
+    "why": "US kids watch Shorts most after school (about 3-7 PM) on weekdays and in the morning (about 8-11 AM) on weekends. Uploading at the start of that window lets the Short ramp up before the peak. Revisit with Metricool best-time data after about 4 weeks of uploads."
+  },
+  "production": {
+    "default_tier": "economy",
+    "tiers": {
+      "economy": {
+        "video_model": "seedance_2_0_mini",
+        "clips": 2,
+        "clip_seconds": 15,
+        "resolution": "720p",
+        "keyframe_model": "nano_banana_2",
+        "est_credits": 33,
+        "note": "Two 15 s clips with native sound, each started from a 9:16 keyframe that holds the cast on-model. Fits a daily upload on about 1,000 credits a month."
+      },
+      "premium": {
+        "video_model": "magi_2",
+        "clips": 1,
+        "clip_seconds": 30,
+        "resolution": "1080p",
+        "keyframe_model": "nano_banana_2",
+        "est_credits": 78,
+        "note": "One continuous 30 s 1080p take with native sound. About 2.4x the cost."
+      }
+    },
+    "min_credit_reserve": 40,
+    "aspect_ratio": "9:16",
+    "final_resolution": "1080x1920"
+  },
+  "higgsfield": {
+    "cast_reference_media_id": "69f27178-130e-458c-8bb3-73edf3a8f27f",
+    "character_sheet_jobs": {
+      "bramble": "bae6771e-1fa4-49fd-bb7d-d09eb2064447",
+      "clover": "05a6e80e-030f-4fa9-93d5-f72bbe7f21eb",
+      "nutmeg": "5122f5ed-ab4c-46a8-8805-2b5f30d3b21a",
+      "ember": "edbc28d9-9a81-4669-bfad-bad79ef6cf13",
+      "pip": "9bc62b60-b1bf-456f-96cc-d05982cc7bb0",
+      "fern": "3bae204f-ff3c-4cef-a6f2-8532f9056dbf",
+      "peep": "6ff0247d-0b93-4087-bfd8-ff8fa77b0f94"
+    }
+  },
+  "automation": {
+    "dashboard_artifact_slug": "72cae208-959f-4100-818b-66ec49d614b2",
+    "dashboard_url": "https://claude.ai/artifact/FB9w1KPZQWMrFm9XdkVRQD",
+    "environment_id": "env_01PRz6r2gRH8Jk1vTqbVuxBu",
+    "scheduled_tasks": {
+      "daily": {
+        "id": "trig_01WjBmq6j9NntiDtqmLLHeHJ",
+        "cron": "CRON_TZ=America/New_York 23 13 * * *",
+        "does": "produces the next open slot, normally 1-2 days ahead"
+      },
+      "watchdog": {
+        "id": "trig_01Y1ndzLJ6aH4skDtFKH1Npq",
+        "cron": "CRON_TZ=America/New_York 43 5 * * *",
+        "does": "syncs published status, fills today/tomorrow if empty, weekly review on Mondays"
+      }
+    },
+    "note": "Both scheduled tasks fire into the setup session so the runs keep its Higgsfield, Metricool and artifact connectors."
+  }
+}

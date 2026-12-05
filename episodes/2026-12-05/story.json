@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-05",
+  "tier": "economy",
+  "title": "Nutmeg Catches a Snowflake… Then It Vanishes! ❄️🐿️",
+  "description": "Where did Nutmeg's snowflake go? ❄️🐿️\nMeet the Mossy Hollow Friends — a new wordless forest story every day!\n\n#shorts #kidscartoon #forestfriends #cuteanimals #firstsnow #squirrel",
+  "tags": ["Mossy Hollow Friends", "Nutmeg the squirrel", "Clover the bunny", "Pip the hedgehog", "Peep the chick", "squirrel cartoon", "first snow", "snowflake", "kids cartoon", "no words cartoon", "forest friends", "cute animals", "shorts for kids", "preschool cartoon", "winter story"],
+  "logline": "Nutmeg catches the season's first snowflake and races to show Clover and Pip, but it melts in its paws. Then Peep points up: the big snowfall begins.",
+  "lead": "nutmeg",
+  "cast": ["nutmeg", "clover", "pip", "peep"],
+  "premise": "weather surprise",
+  "setting": "treehouse",
+  "season": "winter",
+  "emotion": "wonder",
+  "idea_id": null,
+  "beats": {
+    "hook": "0-2 s: a sparkly snowflake lands on Nutmeg's nose, cross-eyed gasp",
+    "curiosity": "2-12 s: Nutmeg cups it in its paws and races to the treehouse to show friends",
+    "twist": "12-22 s: paws open, only a droplet; sad squeak; Peep points up",
+    "payoff": "22-30 s: big snowfall, everyone celebrates, a snowflake lands on Nutmeg's nose again (loop)"
+  },
+  "keyframes": [
+    {
+      "refs": ["nutmeg", "@cast"],
+      "prompt": "Vertical 9:16 frame from a cozy feature-length 3D animated film for young children. The chestnut red squirrel from the first reference sheet (big round chestnut-brown eyes, cream face mask and belly, chubby cheeks, two little front teeth, huge bushy tail) sits on a snowy mossy log in a forest clearing on a quiet winter morning, filmed in a medium close-up at the squirrel's eye level. One single big sparkly six-pointed snowflake drifts down and lands right on the tip of its nose; the squirrel looks at it cross-eyed with huge wide eyes and a delighted open-mouth gasp, front paws lifted in wonder. Soft first snow dusts the moss, a few pale snowflakes float in the air, frosted pine branches and warm golden morning sun beams behind, a cozy wooden treehouse softly out of focus in the background. Same rendering, fluffy fur, colours and soft warm lighting as the second reference image. Clean composition with the squirrel in the lower-middle third, headroom above for the falling snowflake. No text, no letters, no logos, no humans."
+    },
+    {
+      "refs": ["nutmeg", "clover", "pip", "peep", "@cast"],
+      "prompt": "Vertical 9:16 frame from a cozy feature-length 3D animated film for young children. A snowy forest clearing in front of a cozy wooden treehouse on a winter morning, a light dusting of first snow on moss and roots. In the centre, the chestnut red squirrel from the first reference sheet holds its two cupped paws open toward the viewer, revealing only one tiny shiny water droplet; its big eyes are surprised and its ears droop a little. Leaning in close on the left, the fluffy white bunny with long pink-lined ears from the second reference sheet peeks into the paws with curious wide eyes; on the right, the tiny round hedgehog with brown cream-tipped spines and rosy cheeks from the third reference sheet stands on tiptoe to see. Above them, the fluffy lemon-yellow chick from the fourth reference sheet flutters in with little wings spread, beak open in an excited peep, looking up at the sky. All four characters at child-friendly scale, the bunny and squirrel similar size, the hedgehog smaller, the chick smallest. Same rendering, fluffy fur, colours and soft golden lighting as the fifth reference image. Medium-wide shot at the characters' eye level, gentle depth of field. No text, no letters, no logos, no humans."
+    }
+  ],
+  "clips": [
+    {
+      "start_keyframe": 0,
+      "refs": ["nutmeg", "clover", "pip"],
+      "prompt": "Wordless cozy 3D animated cartoon for young children, vertical, feature-film quality, soft fluffy fur, warm golden winter morning light. Keep the chestnut red squirrel exactly on-model with its reference sheet. 0-3 s: the big sparkly snowflake settles on the squirrel's nose; it goes cross-eyed and gasps with a delighted squeaky chitter. 3-7 s: it gently scoops the snowflake into its cupped front paws, hugs the paws to its chest with a proud grin, glances left and right, then hops down off the snowy log. 7-12 s: it scampers across the snowy clearing toward the wooden treehouse, bushy tail bouncing, leaving tiny paw prints, chittering excitedly. 12-15 s: it skids to a stop in front of the fluffy white bunny and the tiny hedgehog from the reference sheets waiting by the treehouse, and proudly lifts its closed cupped paws toward them. Camera follows smoothly at the squirrel's eye level, gentle and easy to follow. Sound: no speech, no words, no singing; only cute squirrel chitters and squeaks, soft crunchy footsteps in snow, a tiny sparkle chime when the snowflake lands, gentle whimsical glockenspiel and pizzicato music."
+    },
+    {
+      "start_keyframe": 1,
+      "refs": ["nutmeg", "clover", "pip", "peep"],
+      "prompt": "Wordless cozy 3D animated cartoon for young children, vertical, feature-film quality, soft fluffy fur, warm golden winter morning light in front of the treehouse. Keep the squirrel, white bunny, hedgehog and yellow chick exactly on-model with their reference sheets. 0-3 s: the squirrel looks down at the tiny water droplet in its open paws; its ears droop and it lets out a small sad squeak while the bunny and hedgehog tilt their heads in sympathy. 3-6 s: the yellow chick flutters down peeping excitedly and points one little wing up at the sky. 6-10 s: everyone looks up and gasps with wide sparkling eyes as hundreds of big fluffy snowflakes begin drifting down all over the clearing. 10-15 s: the friends celebrate together, the bunny bounces, the hedgehog twirls and giggles, the chick loops in the air, and the squirrel laughs as one big sparkly snowflake lands right on the tip of its nose again, going happily cross-eyed. Camera slowly pushes in, gentle and easy to follow. Sound: no speech, no words, no singing; only cute giggly animal squeaks, bunny foot thumps, chick peeps and wing flutters, a magical sparkle chime, cheerful ukulele and glockenspiel music swelling at the end."
+    }
+  ],
+  "jobs": {
+    "keyframes": ["61f8711b-8d7a-4dd7-9606-d0d23f567532", "b49264c9-a153-4b26-84e8-dc34870dbb8f"],
+    "clips": ["b66d0222-b589-4096-8e49-7d5050d3ed76", "f7bc4455-ef3e-4c9f-b2ba-e5f261de8e09"]
+  },
+  "final": {
+    "higgsfield_media_id": "7df6c310-0599-49c6-a76a-1094c5281925",
+    "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_39MtC5sg3Xpj7DeDLVJJnmivn7x/7df6c310-0599-49c6-a76a-1094c5281925.mp4",
+    "duration": 29.9,
+    "metricool_post_id": 455090944,
+    "publish_at_utc": "2026-12-05T13:00:00Z"
+  }
+}

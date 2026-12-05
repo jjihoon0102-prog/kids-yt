@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mossy Hollow Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a production desk for a gentle kids show, calm and exact
+   IDEA the call sheet pinned up in a treehouse studio: a filmstrip of the week's episodes and a production line
+   PICTURE the week as seven 9:16 frames (aired, next up, upcoming) above today's production line
+   COLOUR moss green ground band, warm paper, acorn orange accent; status in leaf, sky, honey, berry
+   TYPE Jua display + Noto Sans KR text
+   LAYOUT laptop: green band with title, status and actions, then full-width filmstrip, figures row, two columns; phone: stacked, filmstrip swipes */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8ef,#111712);--ink:light-dark(#1d2a1f,#e9efe2);--mute:light-dark(#5d6b5c,#a3b29f);
+--moss:light-dark(#24452b,#16301c);--moss2:light-dark(#3d6b3f,#5f9a5f);--leaf:light-dark(#e3ecd4,#1d2a1e);
+--card:light-dark(#ffffff,#18211a);--line:light-dark(#dcd6c4,#2c3a2d);--acorn:#d9762b;
+--ok:light-dark(#2f7d3e,#7cc88a);--sky:light-dark(#2a6fb0,#79b4ea);--honey:light-dark(#a86b00,#f0bf4c);--berry:light-dark(#b3263c,#f07a8c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px)}
+h2{font-size:26px;margin-bottom:12px}
+h3{font-size:19px}
+a{color:inherit}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--moss);color:#f4f7ec}
+.toprow{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between}
+.brand{display:flex;gap:14px;align-items:center}
+.brand svg{width:54px;height:54px;flex:none}
+.sub{color:#c9d8bf;margin-top:6px;font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:8px 14px;background:rgba(255,255,255,.1);font-size:14px;white-space:nowrap}
+.dot{width:10px;height:10px;border-radius:50%;background:#8fd18f;box-shadow:0 0 0 3px rgba(143,209,143,.25)}
+.dot.off{background:#f0bf4c;box-shadow:0 0 0 3px rgba(240,191,76,.25)}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid transparent;cursor:pointer;background:var(--acorn);color:#fff;font-weight:700}
+button.ghost{background:transparent;border-color:currentColor;color:inherit;font-weight:500}
+button.small{min-height:36px;padding:0 12px;font-size:14px}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acorn);outline-offset:2px}
+.line{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;align-items:center}
+.st{display:flex;align-items:center;gap:8px;font-size:14px;color:#dfe9d4;white-space:nowrap}
+.st i{width:22px;height:22px;border-radius:50%;border:3px solid #6f8f6c;display:inline-block;flex:none;background:var(--moss)}
+.st.done i{background:#8fd18f;border-color:#8fd18f}.st.run i{background:#f0bf4c;border-color:#f0bf4c}.st.fail i{background:#f07a8c;border-color:#f07a8c}
+.st+.st::before{content:"";width:22px;height:3px;background:#6f8f6c;border-radius:2px}
+.film{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.fr{scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.fr.next{border:3px solid var(--acorn)}
+.pic{aspect-ratio:9/16;background:var(--leaf);position:relative;display:grid;place-items:center;overflow:hidden}
+.pic img,.pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pic svg{width:70%;opacity:.55}
+.pic[data-prev]{cursor:pointer}.pic video{z-index:2;background:#000}
+.play{position:absolute;inset:auto auto 10px 10px;width:40px;height:40px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-size:16px}
+.badge{position:absolute;left:8px;top:8px;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;background:var(--card);color:var(--ink);white-space:nowrap}
+.b-published{color:var(--ok)}.b-scheduled{color:var(--sky)}.b-producing{color:var(--honey)}.b-failed{color:var(--berry)}
+.cap{padding:10px 12px 12px;font-size:13px;color:var(--mute)}
+.cap b{display:block;color:var(--ink);font-size:14px;line-height:1.35;margin-bottom:4px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:12px;margin-top:8px}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.fig .k{font-size:13px;color:var(--mute)}
+.fig .v{font-family:Jua,sans-serif;font-size:clamp(28px,3.4vw,38px);line-height:1.1;white-space:nowrap}
+.fig .d{font-size:13px;color:var(--mute)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel+.panel{margin-top:24px}
+label{font-size:14px;color:var(--mute);display:block;margin:10px 0 4px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>*{flex:1 1 9em}
+.list{list-style:none;padding:0;margin:12px 0 0}
+.list li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}
+.muted{color:var(--mute);font-size:14px}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px}
+.cast label{margin:0;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;color:var(--ink);cursor:pointer}
+.cast img,.cast .ph{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--leaf)}
+.cast input{width:auto}
+.tier{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:10px}
+.tier label{margin:0;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--ink);display:flex;gap:10px;cursor:pointer}
+.tier input{width:auto;margin-top:4px}
+.bars{display:grid;gap:4px;margin-top:8px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4em;gap:8px;align-items:center;font-size:13px}
+.bar span{height:12px;border-radius:6px;background:var(--moss2);display:block}
+.bar em{font-style:normal;text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500}
+td.n{white-space:nowrap}
+.kit dd{margin:0 0 12px}.kit dt{font-size:13px;color:var(--mute)}
+.kitimgs{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0}
+.kitimgs img{height:96px;border-radius:12px;border:1px solid var(--line)}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.warn{color:var(--berry)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;display:none;z-index:9}
+.log{font-size:13px;margin:6px 0 0;padding-left:18px}
+.log li{margin:2px 0}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.film{grid-template-columns:repeat(7,62%)}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
+@media(prefers-reduced-motion:no-preference){.fr.next{animation:glow 2.4s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--acorn) 25%,transparent)}}}
+</style>
+</head>
+<body>
+<header class="top band">
+ <div class="wrap">
+  <div class="toprow">
+   <div class="brand">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="38" rx="17" ry="19" fill="#c9792f"/><ellipse cx="27" cy="34" rx="5" ry="9" fill="#e9a35f" opacity=".7"/><path d="M12 26c2-9 11-14 20-14s18 5 20 14c-6 3-34 3-40 0z" fill="#6d4a2a"/><path d="M32 12c0-4 2-7 6-8" stroke="#6d4a2a" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M18 22h28" stroke="#8a643c" stroke-width="2" stroke-dasharray="3 3"/></svg>
+    <div><h1>Mossy Hollow Control</h1><div class="sub">매일 1편, 말 없는 숲속 친구들 쇼츠 · @MossyHollowFriends</div></div>
+   </div>
+   <div class="actions">
+    <span class="chip"><span class="dot" id="autoDot"></span><span id="autoTxt">자동화 상태 확인 중…</span></span>
+    <button id="runBtn" type="button">지금 1편 만들기</button>
+    <button id="pauseBtn" type="button" class="ghost">일시정지</button>
+   </div>
+  </div>
+  <div class="line" id="line" aria-label="최근 제작 단계"></div>
+  <div class="sub" id="lineNote"></div>
+ </div>
+</header>
+
+<main>
+ <section class="band"><div class="wrap">
+  <h2>이번 주 편성표</h2>
+  <div class="film" id="film"></div>
+  <div class="figs" id="figs"></div>
+ </div></section>
+
+ <section class="band" style="padding-top:0"><div class="wrap cols">
+  <div>
+   <div class="panel">
+    <h3>다음 이야기 아이디어</h3>
+    <p class="muted">여기 적은 아이디어를 다음 제작 때 가장 먼저 씁니다. 영어든 한국어든 괜찮아요.</p>
+    <form id="ideaForm" class="row"><div><label for="ideaIn">아이디어</label><input id="ideaIn" maxlength="300" placeholder="예: 핍이 처음으로 연못에서 개구리를 만나요"></div><button type="submit" style="flex:0 0 auto">추가</button></form>
+    <ul class="list" id="ideas"></ul>
+   </div>
+   <div class="panel">
+    <h3>운영 설정</h3>
+    <form id="setForm">
+     <div class="row">
+      <div><label for="wd">평일 업로드 (미국 동부)</label><input id="wd" type="time" value="15:00"></div>
+      <div><label for="we">주말 업로드 (미국 동부)</label><input id="we" type="time" value="08:00"></div>
+     </div>
+     <p class="note" id="kstNote"></p>
+     <label>영상 품질</label>
+     <div class="tier">
+      <label><input type="radio" name="tier" value="economy" checked><span><b>이코노미</b><br><span class="muted">15초×2 클립, 720p→1080p 업스케일, 편당 약 33 크레딧</span></span></label>
+      <label><input type="radio" name="tier" value="premium"><span><b>프리미엄</b><br><span class="muted">30초 1컷 1080p, 편당 약 78 크레딧</span></span></label>
+     </div>
+     <label>출연 캐릭터</label>
+     <div class="cast" id="cast"></div>
+     <label for="notes">작가 메모 (원하는 분위기, 테마)</label>
+     <textarea id="notes" placeholder="예: 이번 주는 겨울·눈 테마 위주로, 베어 출연 늘리기"></textarea>
+     <label for="avoid">피할 소재</label>
+     <textarea id="avoid" placeholder="예: 비 오는 장면 연속 금지"></textarea>
+     <div class="row" style="margin-top:12px"><button type="submit" style="flex:0 0 auto">설정 저장</button><span class="muted" id="setMsg"></span></div>
+    </form>
+   </div>
+  </div>
+  <div>
+   <div class="panel">
+    <h3>채널 성과 (최근 28일, Metricool)</h3>
+    <div id="stats" class="muted">불러오는 중…</div>
+   </div>
+   <div class="panel">
+    <h3>자동 실행 기록</h3>
+    <p class="muted">오류가 나면 실행 중에 스스로 고친 내용도 여기 남습니다.</p>
+    <ul class="list" id="runs"></ul>
+   </div>
+   <div class="panel">
+    <h3>Metricool 예약 대기</h3>
+    <div id="queue" class="muted">불러오는 중…</div>
+   </div>
+  </div>
+ </div></section>
+
+ <section class="band" style="padding-top:0"><div class="wrap">
+  <h2>전체 에피소드</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>날짜</th><th>제목</th><th>출연</th><th>상태</th><th>업로드 (동부/한국)</th><th>크레딧</th><th>링크</th></tr></thead><tbody id="eps"></tbody></table></div>
+ </div></section>
+
+ <section class="band" style="padding-top:0"><div class="wrap">
+  <div class="panel kit">
+   <h3>채널 브랜딩 키트</h3>
+   <p class="muted">YouTube 채널 이름·소개·이미지는 YouTube API가 연결돼 있지 않아 자동 변경이 안 됩니다. 아래 내용을 복사해 <a href="https://studio.youtube.com/channel/UCDVy2bX-riGCHGNJKFXRcxQ/editing/profile">YouTube Studio → 맞춤설정</a>에 붙여 넣으세요 (1분).</p>
+   <div class="kitimgs" id="kitImgs"></div>
+   <dl id="kit"></dl>
+  </div>
+ </div></section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>typeof u==="string"&&(u.startsWith("https://")||u.startsWith("/_blob/"))?u:"";
+const ET="America/New_York",KST="Asia/Seoul",BRAND="8591430";
+const CAST=[["nutmeg","Nutmeg","다람쥐"],["clover","Clover","토끼"],["bramble","Bramble","곰"],["ember","Ember","여우"],["pip","Pip","고슴도치"],["fern","Fern","아기사슴"],["peep","Peep","병아리"]];
+const ST={published:"업로드됨",scheduled:"예약됨",producing:"제작 중",failed:"실패",skipped:"건너뜀"};
+const STEPS=[["story","스토리"],["keyframes","키프레임"],["clips","영상 클립"],["assemble","합성·음량"],["schedule","Metricool 예약"],["log","기록"]];
+let S={settings:{},episodes:[],runs:[],ideas:[],brand:{},cast:{},triggers:[]};
+let db=null,mcp=null,isOwner=false;
+
+function toast(t){const e=$("toast");e.textContent=t;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display="none",3200)}
+function parts(d,tz){const o={};for(const p of new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(d))o[p.type]=p.value;return o}
+function offset(t,tz){const p=parts(new Date(t),tz);return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second)-t}
+function zoned(y,m,d,hh,mm,tz){let t=Date.UTC(y,m-1,d,hh,mm);t-=offset(t,tz);t=Date.UTC(y,m-1,d,hh,mm)-offset(t,tz);return new Date(t)}
+function ymd(d,tz){const p=parts(d,tz);return `${p.year}-${p.month}-${p.day}`}
+function fmt(d,tz,o){return new Intl.DateTimeFormat("ko-KR",{timeZone:tz,...o}).format(d)}
+function slotFor(dateStr){const [y,m,d]=dateStr.split("-").map(Number);const wd=new Date(Date.UTC(y,m-1,d)).getUTCDay();const weekend=wd===0||wd===6;const t=(weekend?S.settings.weekendSlot:S.settings.weekdaySlot)||(weekend?"08:00":"15:00");const [hh,mm]=t.split(":").map(Number);return zoned(y,m,d,hh,mm,ET)}
+function addDays(str,n){const [y,m,d]=str.split("-").map(Number);const x=new Date(Date.UTC(y,m-1,d+n));return x.toISOString().slice(0,10)}
+const leafSvg='<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8C28 30 22 55 50 92 78 55 72 30 50 8z" fill="var(--moss2)"/><path d="M50 20v70" stroke="var(--leaf)" stroke-width="3"/></svg>';
+
+function renderFilm(){
+ const today=ymd(new Date(),ET),now=Date.now(),by={};
+ for(const e of S.episodes)by[e.date]=e;
+ let nextDone=false,html="";
+ for(let i=-2;i<=4;i++){
+  const day=addDays(today,i),e=by[day],slot=e?.publishAt?new Date(e.publishAt):slotFor(day);
+  const isNext=!nextDone&&slot.getTime()>now;if(isNext)nextDone=true;
+  const status=e?.status||(slot.getTime()<now?"":"");
+  const thumb=safeUrl(e?.thumb),prev=safeUrl(e?.preview);
+  const label=e?(ST[e.status]||e.status):(slot.getTime()<now?"기록 없음":"예정");
+  const cls=e?"b-"+esc(e.status):"";
+  const cd=isNext?` · ${Math.floor((slot-now)/36e5)}시간 ${Math.floor((slot-now)%36e5/6e4)}분 후`:"";
+  html+=`<article class="fr${isNext?" next":""}"><div class="pic"${prev?` data-prev="${esc(prev)}" role="button" tabindex="0" aria-label="미리보기 재생"`:""}>${thumb?`<img src="${esc(thumb)}" alt="">`:leafSvg}<span class="badge ${cls}">${esc(label)}</span>${prev?'<span class="play" aria-hidden="true">▶</span>':""}</div><div class="cap"><b>${esc(e?.title||"새 이야기 제작 예정")}</b>${esc(fmt(slot,ET,{month:"numeric",day:"numeric",weekday:"short"}))} ${esc(fmt(slot,ET,{hour:"numeric",minute:"2-digit"}))} ET<br>한국 ${esc(fmt(slot,KST,{month:"numeric",day:"numeric",hour:"numeric",minute:"2-digit"}))}${esc(cd)}</div></article>`;
+ }
+ $("film").innerHTML=html;
+}
+function playPrev(el){const u=el?.dataset?.prev;if(!u||el.querySelector("video"))return;const v=document.createElement("video");v.src=u;v.controls=true;v.playsInline=true;v.autoplay=true;el.appendChild(v);v.play?.().catch(()=>{})}
+$("film").addEventListener("click",ev=>playPrev(ev.target.closest("[data-prev]")));
+$("film").addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();playPrev(ev.target.closest("[data-prev]"))}});
+
+function renderLine(){
+ const r=S.runs[0];const steps=r?.stepStatus||{};
+ $("line").innerHTML=STEPS.map(([k,l])=>`<span class="st ${steps[k]==="done"?"done":steps[k]==="running"?"run":steps[k]==="failed"?"fail":""}"><i></i>${esc(l)}</span>`).join("");
+ $("lineNote").textContent=r?`최근 실행: ${fmt(new Date(r.startedAt),KST,{month:"numeric",day:"numeric",hour:"numeric",minute:"2-digit"})} (한국) · ${({ok:"성공",fixed:"자동 복구 후 성공",failed:"실패",skipped:"건너뜀",running:"진행 중"})[r.status]||r.status}${r.summary?" · "+r.summary:""}`:"아직 자동 실행 기록이 없습니다.";
+}
+
+let credits=null,views=null,subs=null;
+function renderFigs(){
+ const aired=S.episodes.filter(e=>e.status==="published"||e.status==="scheduled").length;
+ const tier=S.settings.tier==="premium"?78:33;
+ const used=S.episodes.reduce((a,e)=>a+(+e.credits||0),0);
+ $("figs").innerHTML=[
+  ["Higgsfield 크레딧",credits==null?"…":credits.toLocaleString(),credits==null?"잔액 확인 중":`약 ${Math.floor(Math.max(credits-40,0)/tier)}편 더 제작 가능`],
+  ["제작된 에피소드",aired,`누적 사용 ${used.toLocaleString()} 크레딧`],
+  ["조회수 (28일)",views==null?"…":views.toLocaleString(),"Metricool 기준"],
+  ["구독자",subs==null?"…":subs.toLocaleString(),"Metricool 기준"]
+ ].map(([k,v,d])=>`<div class="fig"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div><div class="d">${esc(d)}</div></div>`).join("");
+}
+
+function renderIdeas(){
+ const q=S.ideas.filter(i=>i.status!=="used");
+ $("ideas").innerHTML=q.length?q.map(i=>`<li><span>${esc(i.text)}</span>${isOwner?`<button class="small ghost" data-del="${esc(i.id)}" type="button">삭제</button>`:""}</li>`).join(""):'<li class="muted">대기 중인 아이디어가 없어요. 비워 두면 스토리 엔진이 매일 새로 만듭니다.</li>';
+}
+
+function renderRuns(){
+ $("runs").innerHTML=S.runs.length?S.runs.slice(0,12).map(r=>`<li><div><b>${esc(fmt(new Date(r.startedAt),KST,{month:"numeric",day:"numeric",hour:"numeric",minute:"2-digit"}))}</b> · ${esc(({daily:"정기",watchdog:"점검",manual:"수동"})[r.kind]||r.kind||"")} · <span class="${r.status==="failed"?"warn":""}">${esc(({ok:"성공",fixed:"자동 복구",failed:"실패",skipped:"건너뜀",running:"진행 중"})[r.status]||r.status)}</span><div class="muted">${esc(r.summary||"")}</div>${Array.isArray(r.fixes)&&r.fixes.length?`<ul class="log">${r.fixes.map(f=>`<li>${esc(f)}</li>`).join("")}</ul>`:""}</div></li>`).join(""):'<li class="muted">기록 없음</li>';
+}
+
+function renderEps(){
+ $("eps").innerHTML=S.episodes.length?S.episodes.map(e=>{const p=e.publishAt?new Date(e.publishAt):null;const v=safeUrl(e.videoUrl),m=safeUrl(e.metricoolUrl);
+  return `<tr><td class="n">${esc(e.date)}</td><td>${esc(e.title)}<div class="muted">${esc(e.logline||"")}</div></td><td>${esc((e.cast||[]).join(", "))}</td><td class="n b-${esc(e.status)}">${esc(ST[e.status]||e.status)}</td><td class="n">${p?esc(fmt(p,ET,{month:"numeric",day:"numeric",hour:"numeric",minute:"2-digit"}))+" / "+esc(fmt(p,KST,{hour:"numeric",minute:"2-digit"})):""}</td><td class="n">${esc(e.credits??"")}</td><td class="n">${v?`<a href="${esc(v)}">영상</a>`:""} ${m?`<a href="${esc(m)}">Metricool</a>`:""}</td></tr>`}).join(""):'<tr><td colspan="7" class="muted">아직 에피소드가 없습니다.</td></tr>';
+}
+
+function renderSettings(){
+ const s=S.settings;
+ if(document.activeElement?.closest?.("#setForm"))return;
+ $("wd").value=s.weekdaySlot||"15:00";$("we").value=s.weekendSlot||"08:00";
+ for(const r of document.querySelectorAll('input[name=tier]'))r.checked=r.value===(s.tier||"economy");
+ $("notes").value=s.writerNotes||"";$("avoid").value=s.avoid||"";
+ const on=s.castEnabled||{};
+ $("cast").innerHTML=CAST.map(([k,n,ko])=>{const img=safeUrl(S.cast[k]?.portrait);return `<label><input type="checkbox" data-cast="${k}" ${on[k]===false?"":"checked"}>${img?`<img src="${esc(img)}" alt="">`:'<span class="ph"></span>'}<span><b>${n}</b><br><span class="muted">${ko}</span></span></label>`}).join("");
+ kstNote();
+}
+function kstNote(){
+ const d=ymd(new Date(),ET);const [wh,wm]=$("wd").value.split(":").map(Number),[eh,em]=$("we").value.split(":").map(Number);const [y,m,dd]=d.split("-").map(Number);
+ $("kstNote").textContent=`한국 시간으로 평일 ${fmt(zoned(y,m,dd,wh||0,wm||0,ET),KST,{hour:"numeric",minute:"2-digit"})} (다음날), 주말 ${fmt(zoned(y,m,dd,eh||0,em||0,ET),KST,{hour:"numeric",minute:"2-digit"})}. 미국 아이들이 하교 후(오후 3~7시)와 주말 오전에 쇼츠를 가장 많이 봅니다.`;
+}
+
+function renderKit(){
+ const b=S.brand;
+ const imgs=[["avatar","프로필"],["banner","배너"]].map(([k,l])=>{const u=safeUrl(b[k]);return u?`<a href="${esc(u)}"><img src="${esc(u)}" alt="${l}"></a>`:""}).join("");
+ $("kitImgs").innerHTML=imgs||'<span class="muted">프로필·배너 이미지 준비 중</span>';
+ const rows=[["채널 이름",b.name||"Mossy Hollow Friends"],["핸들",b.handle||"@MossyHollowFriends"],["설명",b.bio||""],["키워드",(b.keywords||[]).join(", ")]];
+ $("kit").innerHTML=rows.map(([k,v],i)=>`<dt>${esc(k)}</dt><dd>${esc(v)} ${v?`<button class="small ghost" type="button" data-copy="${i}">복사</button>`:""}</dd>`).join("");
+ $("kit").onclick=async ev=>{const i=ev.target.dataset?.copy;if(i==null)return;try{await navigator.clipboard.writeText(rows[i][1]);toast("복사했어요")}catch{toast("복사가 막혔어요. 길게 눌러 직접 복사해 주세요")}};
+}
+
+function renderAuto(){
+ const paused=!!S.settings.paused||(S.triggers.length&&S.triggers.every(t=>t.enabled===false));
+ $("autoDot").className="dot"+(paused?" off":"");
+ const daily=S.triggers.find(t=>/daily/i.test(t.name||""));
+ const nx=daily?.next_run_at?` · 다음 제작 ${fmt(new Date(daily.next_run_at),KST,{month:"numeric",day:"numeric",hour:"numeric",minute:"2-digit"})} (한국)`:"";
+ $("autoTxt").textContent=paused?"일시정지됨":"자동 운영 중"+nx;
+ $("pauseBtn").textContent=paused?"다시 시작":"일시정지";
+}
+
+function all(){renderFilm();renderLine();renderFigs();renderIdeas();renderRuns();renderEps();renderSettings();renderKit();renderAuto()}
+all();
+
+async function saveSettings(patch){
+ if(!db){toast("저장소에 연결되지 않았어요");return false}
+ const next={...S.settings,...patch,updatedAt:Date.now()};
+ try{await db.doc("settings/main").set(next);S.settings=next;return true}catch(e){toast("저장 실패: "+(e.code||""));return false}
+}
+$("setForm").addEventListener("submit",async ev=>{ev.preventDefault();
+ const castEnabled={};for(const c of document.querySelectorAll("[data-cast]"))castEnabled[c.dataset.cast]=c.checked;
+ if(!Object.values(castEnabled).some(Boolean)){$("setMsg").textContent="캐릭터를 한 명 이상 골라 주세요";return}
+ const ok=await saveSettings({weekdaySlot:$("wd").value||"15:00",weekendSlot:$("we").value||"08:00",tier:document.querySelector("input[name=tier]:checked")?.value||"economy",castEnabled,writerNotes:$("notes").value.trim(),avoid:$("avoid").value.trim()});
+ $("setMsg").textContent=ok?"저장했어요. 다음 제작부터 적용됩니다.":"";document.activeElement?.blur();all();
+});
+$("wd").addEventListener("input",kstNote);$("we").addEventListener("input",kstNote);
+$("ideaForm").addEventListener("submit",async ev=>{ev.preventDefault();const t=$("ideaIn").value.trim();if(!t||!db)return;
+ try{await db.collection("ideas").add({text:t,status:"queued",createdAt:Date.now()});$("ideaIn").value="";toast("아이디어를 추가했어요")}catch(e){toast("추가 실패: "+(e.code||""))}});
+$("ideas").addEventListener("click",async ev=>{const id=ev.target.dataset?.del;if(!id||!db)return;try{await db.doc("ideas/"+id).delete()}catch(e){toast("삭제 실패")}});
+
+let armed=null;
+function arm(btn,label,fn){if(armed!==btn){armed=btn;btn.dataset.l=btn.textContent;btn.textContent=label;setTimeout(()=>{if(armed===btn){btn.textContent=btn.dataset.l;armed=null}},5000);return}armed=null;btn.textContent=btn.dataset.l;fn()}
+async function loadTriggers(){
+ if(!mcp)return;
+ try{const r=await mcp.callTool("Claude Code Remote","list_triggers",{limit:50});const p=r.payload||{};const list=p.triggers||p.data||(Array.isArray(p)?p:[]);
+  const ids=S.settings.triggers||{};S.triggers=list.filter(t=>/mossy hollow/i.test(t.name||"")||Object.values(ids).includes(t.id));renderAuto()}
+ catch(e){$("autoTxt").textContent=e.code==="server_not_connected"||e.code==="not_in_manifest"?"예약 작업 연결 필요":"예약 작업 상태를 못 불러왔어요"}
+}
+$("runBtn").addEventListener("click",ev=>arm(ev.currentTarget,`확인: 실행 (약 ${S.settings.tier==="premium"?78:33} 크레딧)`,async()=>{
+ const t=S.triggers.find(t=>/daily/i.test(t.name||""))||S.triggers[0];
+ if(!mcp||!t){toast("예약 작업을 찾지 못했어요");return}
+ $("runBtn").disabled=true;
+ try{await mcp.callTool("Claude Code Remote","fire_trigger",{trigger_id:t.id,text:"Manual run requested from the Mossy Hollow dashboard: produce and schedule the episode for the next open slot now (kind=manual)."});toast("제작을 시작했어요. 20~40분 뒤 편성표에 나타납니다.")}
+ catch(e){toast(e.code==="server_unavailable"||e.code==="upstream_error"?"응답이 늦어요. 잠시 후 실행 기록을 확인하세요":"실행 실패: "+(e.code||""))}
+ finally{$("runBtn").disabled=false}
+}));
+$("pauseBtn").addEventListener("click",async ()=>{
+ const pausing=$("pauseBtn").textContent==="일시정지";
+ $("pauseBtn").disabled=true;
+ await saveSettings({paused:pausing});
+ let fail=0;
+ if(mcp)for(const t of S.triggers){try{await mcp.callTool("Claude Code Remote","update_trigger",{trigger_id:t.id,enabled:!pausing})}catch(e){fail++}}
+ $("pauseBtn").disabled=false;toast(pausing?(fail?"일시정지 저장 (예약 작업 일부는 실행 시 스스로 건너뜁니다)":"일시정지했어요"):"다시 시작했어요");
+ await loadTriggers();renderAuto();
+});
+
+function parseRows(p){return Array.isArray(p?.rows)?p.rows:[]}
+async function boot(){
+ const cl=window.claude;if(!cl?.use)return;
+ const user=await cl.use("user");try{isOwner=(await user?.isOwner())??false}catch{isOwner=false}
+ if(!isOwner){for(const b of ["runBtn","pauseBtn"])$(b).style.display="none"}
+ db=await cl.use("db");
+ if(db){
+  const timer=setTimeout(()=>{$("lineNote").textContent="저장소 응답이 늦어요. 데이터가 오래됐을 수 있어요."},10000);
+  const on=(q,f)=>q.onSnapshot(s=>{clearTimeout(timer);f(s);all()},e=>{clearTimeout(timer);toast("데이터 오류: "+e.code)});
+  on(db.doc("settings/main"),s=>{S.settings=s.data()||{}});
+  on(db.collection("episodes").orderBy("date","desc").limit(120),s=>{S.episodes=s.docs.map(d=>({id:d.id,...d.data()}))});
+  on(db.collection("runs").orderBy("startedAt","desc").limit(30),s=>{S.runs=s.docs.map(d=>({id:d.id,...d.data()}))});
+  on(db.collection("ideas").orderBy("createdAt","asc").limit(200),s=>{S.ideas=s.docs.map(d=>({id:d.id,...d.data()}))});
+  on(db.doc("brand/main"),s=>{S.brand=s.data()||{}});
+  on(db.collection("cast"),s=>{S.cast={};for(const d of s.docs)S.cast[d.id]=d.data()});
+ }else{$("lineNote").textContent="이 화면에서는 저장소를 쓸 수 없어요."}
+ mcp=await cl.use("mcp");
+ if(!mcp){$("stats").textContent="커넥터를 쓸 수 없는 화면이에요.";$("queue").textContent="";return}
+ loadTriggers();setInterval(loadTriggers,120000);
+ mcp.watchTool("Higgsfield","balance",{},ev=>{if(ev.type==="data"){credits=+(ev.result.payload?.credits??NaN);if(isNaN(credits))credits=null;renderFigs()}},{refetchInterval:300000});
+ const now=new Date(),from=new Date(now-28*864e5);
+ const iso=d=>`${ymd(d,KST)}T${d===now?"23:59:59":"00:00:00"}+09:00`;
+ mcp.watchTool("Metricool Social Media Management","getAnalyticsDataByMetrics",{brandId:BRAND,from:iso(from),to:iso(now),metrics:["YTEV02","YTEV01","YTEV05"]},ev=>{
+  if(ev.type==="error"){$("stats").textContent=ev.error.code==="needs_reauth"?"Metricool 재연결이 필요해요 (claude.ai 설정 → 커넥터)":"성과를 불러오지 못했어요";return}
+  const rows=parseRows(ev.result.payload);views=rows.reduce((a,r)=>a+(+r[0]||0),0);subs=rows.length?Math.max(...rows.map(r=>+r[1]||0)):0;renderFigs();
+  const max=Math.max(1,...rows.map(r=>+r[0]||0));
+  $("stats").innerHTML=views?`<div class="bars">${rows.slice(-14).map(r=>{const d=String(r[r.length-1]);return `<div class="bar"><b>${esc(d.slice(4,6)+"/"+d.slice(6,8))}</b><span style="width:${(+r[0]||0)/max*100}%"></span><em>${esc((+r[0]||0).toLocaleString())}</em></div>`}).join("")}</div><p class="note">일별 조회수, 최근 14일</p>`:'첫 업로드 이후 조회수가 쌓이면 일별 그래프가 나타납니다.';
+ },{refetchInterval:1800000});
+ const q={brandId:BRAND,fromDate:`${ymd(now,KST)}T00:00:00+09:00`,toDate:`${ymd(new Date(+now+14*864e5),KST)}T23:59:59+09:00`,timezone:KST};
+ mcp.watchTool("Metricool Social Media Management","getScheduledPosts",q,ev=>{
+  if(ev.type==="error"){$("queue").textContent="예약 목록을 불러오지 못했어요";return}
+  const list=ev.result.payload?.data||[];
+  $("queue").innerHTML=list.length?`<ul class="list">${list.map(p=>{const dt=p.publicationDate?.dateTime||p.date||"";const t=p.youtubeData?.title||p.text||"";return `<li><span>${esc(String(t).slice(0,90))}</span><span class="n muted">${esc(String(dt).replace("T"," ").slice(0,16))} KST</span></li>`}).join("")}</ul>`:"예약된 게시물이 없어요.";
+ },{refetchInterval:600000});
+}
+boot();
+setInterval(()=>{if(!document.querySelector("#film video"))renderFilm()},60000);
+}
+</script>
+</body>
+</html>

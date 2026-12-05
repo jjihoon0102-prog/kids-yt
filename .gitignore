@@ -1,0 +1,7 @@
+# Large generated media stays in Higgsfield / Metricool; the repo keeps specs and scripts.
+episodes/*/*.mp4
+episodes/*/*.png
+episodes/*/qc_*.jpg
+episodes/*/f_*.jpg
+__pycache__/
+*.pyc
