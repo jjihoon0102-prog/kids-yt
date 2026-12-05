@@ -5,3 +5,6 @@ episodes/*/qc_*.jpg
 episodes/*/f_*.jpg
 __pycache__/
 *.pyc
+
+# Branding candidates and work files (large); finals live in assets/brand/
+assets/brand/candidates/

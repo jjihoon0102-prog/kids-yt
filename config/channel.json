@@ -87,5 +87,13 @@
       }
     },
     "note": "Both scheduled tasks fire into the setup session so the runs keep its Higgsfield, Metricool and artifact connectors."
+  },
+  "branding": {
+    "avatar": "assets/brand/avatar_800.jpg",
+    "banner": "assets/brand/banner_2560x1440.jpg",
+    "avatar_public_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_39MtC5sg3Xpj7DeDLVJJnmivn7x/2384f2a7-8890-417b-a7e1-4f14ab23c82e.jpg",
+    "banner_public_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_39MtC5sg3Xpj7DeDLVJJnmivn7x/5841d5e1-1b5e-435b-a431-2b1ede8c9402.jpg",
+    "canva_folder": "https://www.canva.com/folder/FAHc1oAL7FQ",
+    "banner_note": "Group cut out of Higgsfield job 6f8e7af0 (chick re-cut from 41b60806) over the empty plate 4f403352, scaled so the sign and every face sit inside YouTube's 1546x423 safe area."
   }
 }
